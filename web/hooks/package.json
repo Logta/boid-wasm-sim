@@ -15,6 +15,7 @@
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
     "test": "vitest",
+    "test:coverage": "vitest --clearCache && vitest run --coverage",
     "mutation": "stryker run",
     "typecheck": "tsc --noEmit"
   },

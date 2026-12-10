@@ -62,9 +62,9 @@ jobs:
       
       - name: Run TypeScript tests
         run: |
-          pnpm --filter @boid-wasm-sim/hooks test
-          pnpm --filter @boid-wasm-sim/components test
-          pnpm --filter @boid-wasm-sim/web test
+          pnpm --filter @boid-wasm-sim/hooks test:coverage
+          pnpm --filter @boid-wasm-sim/components test:coverage
+          pnpm --filter @boid-wasm-sim/web test:coverage
       
       - name: Build WASM module
         run: pnpm --filter @boid-wasm-sim/wasm build

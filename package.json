@@ -9,6 +9,7 @@
     "preview": "pnpm --filter @boid-wasm-sim/web preview",
     "clean": "pnpm --recursive clean",
     "test": "pnpm --filter @boid-wasm-sim/components test && pnpm --filter @boid-wasm-sim/web test",
+    "test:coverage": "pnpm --filter @boid-wasm-sim/hooks test:coverage && pnpm --filter @boid-wasm-sim/components test:coverage && pnpm --filter @boid-wasm-sim/web test:coverage",
     "test:all": "pnpm test && pnpm --filter @boid-wasm-sim/wasm test",
     "mutation": "pnpm mutation:go && pnpm mutation:ts",
     "mutation:ts": "pnpm --filter @boid-wasm-sim/hooks mutation && pnpm --filter @boid-wasm-sim/components mutation",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.3",
+    "@logta/vitest-coverage-c2mcc": "0.1.3",
     "@types/node": "26.6.5",
     "typescript": "catalog:"
   }

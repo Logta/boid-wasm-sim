@@ -13,6 +13,9 @@ onlyBuiltDependencies:
   - esbuild
 
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - '@logta/vitest-coverage-c2mcc@0.1.3'
+  - 'flatted@3.6.0'
 
 overrides:
   # Stryker (@stryker-mutator/core -> typed-rest-client) が引き込む qs の DoS 系アドバイザリ対策

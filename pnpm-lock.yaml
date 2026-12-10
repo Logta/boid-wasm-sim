@@ -26,6 +26,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.3
         version: 2.6.3
+      '@logta/vitest-coverage-c2mcc':
+        specifier: 0.1.3
+        version: 0.1.3(vitest@5.0.5)
       '@types/node':
         specifier: 26.6.5
         version: 26.6.5
@@ -698,6 +701,16 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@logta/vitest-coverage-c2mcc@0.1.3':
+    resolution: {integrity: sha512-FcrV2qTCnO1AgO/GskWNtko+/6Ev7ENungHAWm32zZYDwb+hnV+cjIWfbhZAyZ3fiPfC5CBKtZEP9alJsmx54w==}
+    engines: {node: '>=24'}
+    hasBin: true
+    peerDependencies:
+      vitest: ^3.2.0 || ^4.0.0 || ^5.0.0
+    peerDependenciesMeta:
+      vitest:
+        optional: true
 
   '@oxc-project/types@0.155.0':
     resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
@@ -1677,6 +1690,9 @@ packages:
 
   flatted@3.4.4:
     resolution: {integrity: sha512-5+ybhBZANEJxaH3X5evAFatUxLfEHSr7n6kYJ+1Qd0mUqr4eu9gIf6GDbWHf8RJijHrjjO8G+la14SlL2SeS1Q==}
+
+  flatted@3.6.0:
+    resolution: {integrity: sha512-1Szo+c/GCm/cKBovrfT0Wpqw7fiqZg/xzlZtLtvWlYyvT4zUGZTS8Qo3sXPQ0nWqMg3N4nEFL2Ukzrjnsopwbg==}
 
   flru@1.0.2:
     resolution: {integrity: sha512-kWyh8ADvHBFz6ua5xYOPnUroZTT/bwWfrCeL0Wj1dzG4/YOmOcfJ99W8dOVyyynJN35rZ9aCOtHChqQovV7yog==}
@@ -2938,6 +2954,13 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@logta/vitest-coverage-c2mcc@0.1.3(vitest@5.0.5)':
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      flatted: 3.6.0
+    optionalDependencies:
+      vitest: 5.0.5(@types/node@26.6.5)(@vitest/ui@5.0.5)(jsdom@30.1.3)(vite@8.3.5(@types/node@26.6.5)(jiti@2.7.0))
+
   '@oxc-project/types@0.155.0': {}
 
   '@polka/url@1.0.0-next.29': {}
@@ -3763,6 +3786,8 @@ snapshots:
       is-unicode-supported: 2.1.0
 
   flatted@3.4.4: {}
+
+  flatted@3.6.0: {}
 
   flru@1.0.2: {}
 
