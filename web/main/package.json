@@ -8,6 +8,7 @@
     "build:only": "vite build",
     "preview": "vite preview",
     "test": "vitest",
+    "test:coverage": "vitest --clearCache && vitest run --coverage",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
