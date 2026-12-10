@@ -18,7 +18,7 @@ Craig ReynoldsのBoidモデルを参考に、群れシミュレーションを�
 
 - [mise](https://github.com/jdx/mise) - 開発環境管理
 - Go 1.26.5（mise で管理）
-- Node.js 24.19.0（mise で管理）
+- Node.js 24.24.0（mise で管理）
 - pnpm（mise で管理）
 
 ## セットアップ
