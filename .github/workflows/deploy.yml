@@ -49,13 +49,13 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.3
+          go-version: 1.27.4
           
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           # .mise.toml と同じ版に固定（latest だと公開直後の版を minimumReleaseAge なしで使ってしまう）
-          version: 12.15.0
+          version: 12.26.0
       
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
