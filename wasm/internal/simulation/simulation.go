@@ -8,10 +8,12 @@
 package simulation
 
 import (
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"math"
 	"math/rand"
+	"slices"
 
 	"boid-wasm-sim/internal/boid"
 	"boid-wasm-sim/internal/spatialgrid"
@@ -190,19 +192,25 @@ func (s *Simulation) UpdateMouseAvoidanceDistance(distance float64) {
 	s.params.MouseAvoidanceDistance = distance
 }
 
-// BoidData is a snapshot of one boid's position and velocity, shaped for
-// hand-off across the JS boundary.
-type BoidData struct {
-	X, Y, VX, VY float64
-}
+// ValuesPerBoid is how many numbers EncodeBoidData writes for each boid:
+// position x, y and velocity x, y, in that order. The reader in
+// web/hooks/src/useBoidWasm.ts relies on the same layout.
+const ValuesPerBoid = 4
 
-// BoidData returns a snapshot of every boid's position and velocity.
-func (s *Simulation) BoidData() []BoidData {
-	data := make([]BoidData, len(s.boids))
-	for i, b := range s.boids {
-		data[i] = BoidData{X: b.Position.X, Y: b.Position.Y, VX: b.Velocity.X, VY: b.Velocity.Y}
+// EncodeBoidData writes every boid's position and velocity as consecutive
+// little-endian float64 values, the layout a JS Float64Array reads, so the
+// whole flock can cross the JS boundary in a single copy. buf's storage is
+// reused when it is large enough; pass the previous result to avoid
+// allocating every frame.
+func (s *Simulation) EncodeBoidData(buf []byte) []byte {
+	buf = slices.Grow(buf[:0], len(s.boids)*ValuesPerBoid*8)
+	for i := range s.boids {
+		b := &s.boids[i]
+		for _, v := range [ValuesPerBoid]float64{b.Position.X, b.Position.Y, b.Velocity.X, b.Velocity.Y} {
+			buf = binary.LittleEndian.AppendUint64(buf, math.Float64bits(v))
+		}
 	}
-	return data
+	return buf
 }
 
 // --- Flocking behaviors ---

@@ -38,7 +38,7 @@ JavaScript側から利用可能な関数：
 
 ### データ取得
 - `getBoidCount()` - ボイド数取得
-- `getAllBoidData()` - 全ボイドデータの効率的な一括取得
+- `getAllBoidData()` - 全ボイドの位置と速度を1つの`Float64Array`で取得（1匹につき`x, y, vx, vy`の順。配列は次の呼び出しで上書きされます）
 
 ### パラメータ調整
 - `updateSeparationParams(radius, strength)` - 分離行動
@@ -54,4 +54,4 @@ JavaScript側から利用可能な関数：
 
 ### 計算最適化
 - 距離計算で平方根を回避（二乗距離で比較）
-- バッチAPIによるJavaScript連携の効率化
+- 位置と速度を1回のコピーでJavaScriptへ渡し、境界をまたぐ回数を匹数によらず一定に

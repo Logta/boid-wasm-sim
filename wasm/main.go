@@ -95,22 +95,30 @@ func updateMouseAvoidanceDistance(this js.Value, args []js.Value) interface{} {
 	return nil
 }
 
-// getAllBoidData is the batch API for efficient data retrieval: one JS call
-// returns every boid's position and velocity instead of one call per boid.
+// Buffers getAllBoidData reuses between frames. boidValues (Float64Array)
+// and boidBytes (Uint8Array) are two views of the same JS memory:
+// js.CopyBytesToJS only writes to byte arrays, while callers want numbers.
+var (
+	encodedBoids []byte
+	boidValues   js.Value
+	boidBytes    js.Value
+)
+
+// getAllBoidData returns every boid's x, y, vx, vy in one Float64Array. The
+// data crosses the JS boundary in a single copy however many boids there
+// are. The array is overwritten by the next call, so callers must read what
+// they need before calling again.
 func getAllBoidData(this js.Value, args []js.Value) interface{} {
-	data := sim.BoidData()
-	result := js.Global().Get("Array").New(len(data))
+	previousLen := len(encodedBoids)
+	encodedBoids = sim.EncodeBoidData(encodedBoids)
 
-	for i, d := range data {
-		boidData := js.Global().Get("Object").New()
-		boidData.Set("x", d.X)
-		boidData.Set("y", d.Y)
-		boidData.Set("vx", d.VX)
-		boidData.Set("vy", d.VY)
-		result.SetIndex(i, boidData)
+	if boidValues.IsUndefined() || len(encodedBoids) != previousLen {
+		boidValues = js.Global().Get("Float64Array").New(len(encodedBoids) / 8)
+		boidBytes = js.Global().Get("Uint8Array").New(boidValues.Get("buffer"))
 	}
+	js.CopyBytesToJS(boidBytes, encodedBoids)
 
-	return result
+	return boidValues
 }
 
 func main() {

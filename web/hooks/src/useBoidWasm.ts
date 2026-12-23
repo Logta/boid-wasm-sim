@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react"
 import type { Boid } from "./types"
 
+// getAllBoidDataの配列で1匹が占める要素数。x, y, vx, vy の順に並ぶ
+// （wasm/internal/simulation の ValuesPerBoid と揃える）
+const VALUES_PER_BOID = 4
+
 declare global {
   interface Window {
     Go: new () => {
@@ -12,7 +16,7 @@ declare global {
     updateSimulation: () => void
     setMousePosition: (x: number, y: number) => void
     getBoidCount: () => number
-    getAllBoidData: () => Array<{ x: number; y: number; vx: number; vy: number }>
+    getAllBoidData: () => Float64Array
     updateSeparationParams: (radius: number, strength: number) => void
     updateAlignmentParams: (radius: number, strength: number) => void
     updateCohesionParams: (radius: number, strength: number) => void
@@ -25,7 +29,7 @@ type WasmExports = {
   updateSimulation: () => void
   setMousePosition: (x: number, y: number) => void
   getBoidCount: () => number
-  getAllBoidData: () => Array<{ x: number; y: number; vx: number; vy: number }>
+  getAllBoidData: () => Float64Array
   updateSeparationParams: (radius: number, strength: number) => void
   updateAlignmentParams: (radius: number, strength: number) => void
   updateCohesionParams: (radius: number, strength: number) => void
@@ -166,21 +170,20 @@ export function useBoidWasm() {
   const getBoids = useCallback((): Boid[] => {
     if (!wasmModule) return []
 
-    // バッチAPIを使用して効率的にデータを取得
-    const boidDataArray = wasmModule.getAllBoidData()
+    // 配列はGo側が次の呼び出しで上書きするため、ここで値を取り出しきる
+    const values = wasmModule.getAllBoidData()
     const boids: Boid[] = []
 
-    for (let i = 0; i < boidDataArray.length; i++) {
-      const data = boidDataArray[i]
+    for (let offset = 0; offset < values.length; offset += VALUES_PER_BOID) {
       boids.push({
-        id: i,
+        id: offset / VALUES_PER_BOID,
         position: {
-          x: data.x,
-          y: data.y,
+          x: values[offset],
+          y: values[offset + 1],
         },
         velocity: {
-          x: data.vx,
-          y: data.vy,
+          x: values[offset + 2],
+          y: values[offset + 3],
         },
       })
     }

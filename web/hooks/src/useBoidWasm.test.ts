@@ -17,10 +17,8 @@ function mockWasmExports() {
     updateSimulation: vi.fn(),
     setMousePosition: vi.fn(),
     getBoidCount: vi.fn(() => 2),
-    getAllBoidData: vi.fn(() => [
-      { x: 10, y: 20, vx: 1, vy: 2 },
-      { x: 30, y: 40, vx: -1, vy: -2 },
-    ]),
+    // 1匹につき x, y, vx, vy の順
+    getAllBoidData: vi.fn(() => Float64Array.of(10, 20, 1, 2, 30, 40, -1, -2)),
     updateSeparationParams: vi.fn(),
     updateAlignmentParams: vi.fn(),
     updateCohesionParams: vi.fn(),
@@ -114,6 +112,24 @@ test("getBoidsがGoのバッチデータをBoid配列に正しく変換する", 
     { id: 0, position: { x: 10, y: 20 }, velocity: { x: 1, y: 2 } },
     { id: 1, position: { x: 30, y: 40 }, velocity: { x: -1, y: -2 } },
   ])
+  expect(exports.getAllBoidData).toHaveBeenCalledTimes(1)
+})
+
+test("Goが同じ配列を次のフレームで上書きしても、取得済みのBoid配列は変わらない", async () => {
+  const exports = mockWasmExports()
+  const shared = Float64Array.of(10, 20, 1, 2)
+  exports.getAllBoidData.mockReturnValue(shared)
+  stubGoRegistering(exports)
+
+  const { result } = renderHook(() => useBoidWasm())
+  await waitFor(() => expect(result.current.isLoading).toBe(false))
+
+  const previous = result.current.getBoids()
+  shared.set([11, 21, 3, 4])
+  const current = result.current.getBoids()
+
+  expect(previous).toEqual([{ id: 0, position: { x: 10, y: 20 }, velocity: { x: 1, y: 2 } }])
+  expect(current).toEqual([{ id: 0, position: { x: 11, y: 21 }, velocity: { x: 3, y: 4 } }])
 })
 
 test("initializeSimulation等のラッパーがGoの対応する関数に引数をそのまま渡す", async () => {
