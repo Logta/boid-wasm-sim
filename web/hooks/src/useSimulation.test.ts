@@ -5,6 +5,7 @@ import { useSimulation } from "./useSimulation"
 const initializeSimulation = vi.fn()
 const updateSimulation = vi.fn()
 const setMousePosition = vi.fn()
+const clearMousePosition = vi.fn()
 const getBoids = vi.fn(() => [])
 const updateSeparationParams = vi.fn()
 const updateAlignmentParams = vi.fn()
@@ -29,6 +30,7 @@ vi.mock("./useBoidWasm", () => ({
     initializeSimulation,
     updateSimulation,
     setMousePosition,
+    clearMousePosition,
     getBoids,
     updateSeparationParams,
     updateAlignmentParams,
@@ -335,6 +337,18 @@ test("setMousePositionは座標をそのままWASMに渡す", async () => {
   })
 
   expect(setMousePosition).toHaveBeenCalledWith(12, 34)
+})
+
+test("clearMousePositionはカーソルが無くなったことをWASMに伝える", async () => {
+  const { result } = renderHook(() => useSimulation())
+  await waitFor(() => expect(initializeSimulation).toHaveBeenCalledTimes(1))
+
+  act(() => {
+    result.current.clearMousePosition()
+  })
+
+  expect(clearMousePosition).toHaveBeenCalledTimes(1)
+  expect(setMousePosition).not.toHaveBeenCalled()
 })
 
 test.each([

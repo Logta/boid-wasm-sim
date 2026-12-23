@@ -14,6 +14,7 @@ export function App() {
     reset,
     setBoidCount,
     setMousePosition,
+    clearMousePosition,
     updateParameter,
   } = useSimulation()
 
@@ -70,6 +71,7 @@ export function App() {
           boids={boids}
           fps={fps}
           onMouseMove={setMousePosition}
+          onMouseLeave={clearMousePosition}
         />
       </main>
     </div>

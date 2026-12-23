@@ -5,6 +5,7 @@ import { BoidRenderer } from "./BoidRenderer"
 
 function renderBoidRenderer(overrides: Partial<React.ComponentProps<typeof BoidRenderer>> = {}) {
   const onMouseMove = vi.fn()
+  const onMouseLeave = vi.fn()
   const boids: Boid[] = []
 
   render(
@@ -14,11 +15,12 @@ function renderBoidRenderer(overrides: Partial<React.ComponentProps<typeof BoidR
       boids={boids}
       fps={60}
       onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
       {...overrides}
     />
   )
 
-  return { onMouseMove }
+  return { onMouseMove, onMouseLeave }
 }
 
 test("キャンバス上でマウスを動かすと、キャンバス左上を原点とした座標がonMouseMoveに渡される", () => {
@@ -45,6 +47,23 @@ test("キャンバス上でマウスを動かすと、キャンバス左上を�
   fireEvent.mouseMove(canvas, { clientX: 110, clientY: 220 })
 
   expect(onMouseMove).toHaveBeenCalledWith(100, 200)
+})
+
+test("カーソルがキャンバスの外に出るとonMouseLeaveが呼ばれる", () => {
+  const { onMouseLeave } = renderBoidRenderer()
+  const canvas = screen.getByRole("img", { name: "ボイドシミュレーションキャンバス" })
+
+  fireEvent.mouseMove(canvas, { clientX: 110, clientY: 220 })
+  expect(onMouseLeave).not.toHaveBeenCalled()
+
+  fireEvent.mouseLeave(canvas)
+  expect(onMouseLeave).toHaveBeenCalledTimes(1)
+})
+
+test("操作のヒントは、カーソルを避ける実際の動作を案内する", () => {
+  renderBoidRenderer()
+
+  expect(screen.getByText("ボイドはカーソルを避けます")).toBeInTheDocument()
 })
 
 test("fpsとboid数がオーバーレイに表示される", () => {
@@ -181,14 +200,29 @@ test("各boidを位置へ移動し進行方向へ回転した三角形として�
 test("boidsやサイズが変わると描き直す", () => {
   const contexts = stubCanvasContexts()
   const onMouseMove = vi.fn()
+  const onMouseLeave = vi.fn()
   const first: Boid[] = [{ id: 0, position: { x: 1, y: 2 }, velocity: { x: 1, y: 0 } }]
   const second: Boid[] = [{ id: 0, position: { x: 3, y: 4 }, velocity: { x: 1, y: 0 } }]
 
   const { rerender } = render(
-    <BoidRenderer width={100} height={50} boids={first} fps={60} onMouseMove={onMouseMove} />
+    <BoidRenderer
+      width={100}
+      height={50}
+      boids={first}
+      fps={60}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+    />
   )
   rerender(
-    <BoidRenderer width={200} height={50} boids={second} fps={60} onMouseMove={onMouseMove} />
+    <BoidRenderer
+      width={200}
+      height={50}
+      boids={second}
+      fps={60}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+    />
   )
 
   const canvas = screen.getByRole("img", { name: "ボイドシミュレーションキャンバス" })

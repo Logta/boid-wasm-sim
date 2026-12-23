@@ -16,11 +16,10 @@ function mockWasmExports() {
     initializeSimulation: vi.fn(),
     updateSimulation: vi.fn(),
     setMousePosition: vi.fn(),
+    clearMousePosition: vi.fn(),
     getBoidCount: vi.fn(() => 2),
-    getAllBoidData: vi.fn(() => [
-      { x: 10, y: 20, vx: 1, vy: 2 },
-      { x: 30, y: 40, vx: -1, vy: -2 },
-    ]),
+    // 1匹につき x, y, vx, vy の順
+    getAllBoidData: vi.fn(() => Float64Array.of(10, 20, 1, 2, 30, 40, -1, -2)),
     updateSeparationParams: vi.fn(),
     updateAlignmentParams: vi.fn(),
     updateCohesionParams: vi.fn(),
@@ -114,6 +113,24 @@ test("getBoidsがGoのバッチデータをBoid配列に正しく変換する", 
     { id: 0, position: { x: 10, y: 20 }, velocity: { x: 1, y: 2 } },
     { id: 1, position: { x: 30, y: 40 }, velocity: { x: -1, y: -2 } },
   ])
+  expect(exports.getAllBoidData).toHaveBeenCalledTimes(1)
+})
+
+test("Goが同じ配列を次のフレームで上書きしても、取得済みのBoid配列は変わらない", async () => {
+  const exports = mockWasmExports()
+  const shared = Float64Array.of(10, 20, 1, 2)
+  exports.getAllBoidData.mockReturnValue(shared)
+  stubGoRegistering(exports)
+
+  const { result } = renderHook(() => useBoidWasm())
+  await waitFor(() => expect(result.current.isLoading).toBe(false))
+
+  const previous = result.current.getBoids()
+  shared.set([11, 21, 3, 4])
+  const current = result.current.getBoids()
+
+  expect(previous).toEqual([{ id: 0, position: { x: 10, y: 20 }, velocity: { x: 1, y: 2 } }])
+  expect(current).toEqual([{ id: 0, position: { x: 11, y: 21 }, velocity: { x: 3, y: 4 } }])
 })
 
 test("initializeSimulation等のラッパーがGoの対応する関数に引数をそのまま渡す", async () => {
@@ -230,6 +247,7 @@ test("全てのラッパーがロード後のGo関数へ引数をそのまま渡
   act(() => {
     result.current.updateSimulation()
     result.current.setMousePosition(12, 34)
+    result.current.clearMousePosition()
     result.current.updateAlignmentParams(50, 1.2)
     result.current.updateCohesionParams(60, 0.8)
     result.current.updateMouseAvoidanceDistance(120)
@@ -237,6 +255,7 @@ test("全てのラッパーがロード後のGo関数へ引数をそのまま渡
 
   expect(exports.updateSimulation).toHaveBeenCalledTimes(1)
   expect(exports.setMousePosition).toHaveBeenCalledWith(12, 34)
+  expect(exports.clearMousePosition).toHaveBeenCalledTimes(1)
   expect(exports.updateAlignmentParams).toHaveBeenCalledWith(50, 1.2)
   expect(exports.updateCohesionParams).toHaveBeenCalledWith(60, 0.8)
   expect(exports.updateMouseAvoidanceDistance).toHaveBeenCalledWith(120)
@@ -258,6 +277,7 @@ test("ロード完了前はラッパーを呼んでも何もせず、getBoidsは
     result.current.initializeSimulation(10, 100, 100)
     result.current.updateSimulation()
     result.current.setMousePosition(1, 2)
+    result.current.clearMousePosition()
     result.current.updateSeparationParams(1, 1)
     result.current.updateAlignmentParams(1, 1)
     result.current.updateCohesionParams(1, 1)
