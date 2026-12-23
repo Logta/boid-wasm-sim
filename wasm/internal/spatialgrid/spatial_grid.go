@@ -84,9 +84,18 @@ func (sg *SpatialGrid) GetNeighbors(position vector.Vector2, radius float64) []i
 }
 
 // getCellCoords converts a world position to grid coordinates (row, col).
+// The grid includes its far edges, so a position at exactly x = width or
+// y = height belongs to the last column or row even when the size is a
+// multiple of the cell size (boids land there when they wrap around).
 func (sg *SpatialGrid) getCellCoords(position vector.Vector2) (int, int) {
 	col := int(position.X / sg.cellSize)
 	row := int(position.Y / sg.cellSize)
+	if position.X <= sg.width {
+		col = min(col, sg.cols-1)
+	}
+	if position.Y <= sg.height {
+		row = min(row, sg.rows-1)
+	}
 	return row, col
 }
 
