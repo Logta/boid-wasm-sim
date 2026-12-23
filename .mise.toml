@@ -15,6 +15,7 @@ rebuild = "pnpm rebuild"
 clean = "pnpm clean"
 
 # 個別パッケージビルド
+build-hooks = "pnpm --filter @boid-wasm-sim/hooks build"
 build-components = "pnpm --filter @boid-wasm-sim/components build"
 build-wasm = "pnpm --filter @boid-wasm-sim/wasm build"
 build-web = "pnpm --filter @boid-wasm-sim/web build:only"

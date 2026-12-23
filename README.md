@@ -17,9 +17,7 @@ Craig ReynoldsのBoidモデルを参考に、群れシミュレーションを�
 ## 必要環境
 
 - [mise](https://github.com/jdx/mise) - 開発環境管理
-- Go 1.26.5（mise で管理）
-- Node.js 24.24.0（mise で管理）
-- pnpm（mise で管理）
+- Go / Node.js / pnpm（mise で管理。バージョンは [.mise.toml](.mise.toml) を参照）
 
 ## セットアップ
 
@@ -31,21 +29,28 @@ cd boid-wasm-sim
 # mise の設定を信頼
 mise trust
 
-# 依存関係のインストール
-pnpm install
+# Go / Node.js / pnpm のインストール
+mise install
 
-# WASMモジュールのビルド
-pnpm --filter @boid-wasm-sim/wasm build
+# 依存関係のインストール
+mise run install
+
+# 全パッケージのビルド（hooks → components → wasm → web）
+mise run build
 ```
+
+アプリは `web/hooks` と `web/components` のビルド結果（`dist`）と `boid.wasm` を読み込むため、開発サーバーを起動する前に一度ビルドが必要です。
 
 ## 開発
 
 ```bash
 # 開発サーバーの起動
-cd web/main && pnpm dev
+mise run dev-web
 
-# WASMモジュールの開発
-pnpm --filter @boid-wasm-sim/wasm build
+# 変更したパッケージの再ビルド
+mise run build-wasm        # wasm/
+mise run build-hooks       # web/hooks/
+mise run build-components  # web/components/
 ```
 
 開発サーバーは http://localhost:5173/ で起動します。
@@ -53,11 +58,8 @@ pnpm --filter @boid-wasm-sim/wasm build
 ## ビルド
 
 ```bash
-# WASMモジュールのビルド
-pnpm --filter @boid-wasm-sim/wasm build
-
-# Webアプリのビルド
-pnpm --filter @boid-wasm-sim/web build
+# 全パッケージのビルド（出力先は web/main/dist）
+mise run build
 ```
 
 ## テスト
@@ -72,7 +74,7 @@ pnpm --filter @boid-wasm-sim/hooks test
 # UIコンポーネントのテスト
 pnpm --filter @boid-wasm-sim/components test
 
-# 基本統合テスト
+# 基本統合テスト（先に mise run build が必要）
 pnpm --filter @boid-wasm-sim/web test
 ```
 
@@ -143,7 +145,7 @@ boid-wasm-sim/
 
 ### CI/CD
 - **CI**: プッシュ・プルリクエスト時にテスト・リント・ビルドを自動実行
-- **Deploy**: mainブランチへのプッシュ時にGitHub Pagesに自動デプロイ
+- **Deploy**: mainブランチのCIが成功するとGitHub Pagesに自動デプロイ
 
 ### 手動実行
 ```bash
