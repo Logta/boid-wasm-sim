@@ -1,7 +1,9 @@
 package simulation
 
 import (
+	"encoding/binary"
 	"math"
+	"slices"
 	"testing"
 
 	"boid-wasm-sim/internal/boid"
@@ -291,20 +293,58 @@ func TestUpdate_MovesBoidsAndKeepsThemInBounds(t *testing.T) {
 	}
 }
 
-func TestBoidData_ReflectsBoidState(t *testing.T) {
+// decodeBoidData は、JS側の Float64Array と同じ読み方でバイト列を数値に戻す。
+func decodeBoidData(t *testing.T, buf []byte) []float64 {
+	t.Helper()
+	if len(buf)%8 != 0 {
+		t.Fatalf("encoded length %d is not a multiple of 8", len(buf))
+	}
+	values := make([]float64, len(buf)/8)
+	for i := range values {
+		values[i] = math.Float64frombits(binary.LittleEndian.Uint64(buf[i*8:]))
+	}
+	return values
+}
+
+func TestEncodeBoidData_ReflectsBoidState(t *testing.T) {
 	sim := New(DefaultParams())
 	sim.Init(3, 800, 600)
 
-	data := sim.BoidData()
-	if len(data) != 3 {
-		t.Fatalf("BoidData() returned %d entries, want 3", len(data))
+	values := decodeBoidData(t, sim.EncodeBoidData(nil))
+	if len(values) != 3*ValuesPerBoid {
+		t.Fatalf("EncodeBoidData() holds %d values, want %d", len(values), 3*ValuesPerBoid)
 	}
 
-	for i, d := range data {
-		b := sim.boids[i]
-		if d.X != b.Position.X || d.Y != b.Position.Y || d.VX != b.Velocity.X || d.VY != b.Velocity.Y {
-			t.Errorf("BoidData()[%d] = %+v, want position=%v velocity=%v", i, d, b.Position, b.Velocity)
+	for i, b := range sim.boids {
+		got := values[i*ValuesPerBoid : (i+1)*ValuesPerBoid]
+		want := []float64{b.Position.X, b.Position.Y, b.Velocity.X, b.Velocity.Y}
+		if !slices.Equal(got, want) {
+			t.Errorf("boid %d = %v, want %v", i, got, want)
 		}
+	}
+}
+
+// 前のフレームのバッファを渡すと使い回し、匹数が変わっても長さが追従する。
+func TestEncodeBoidData_ReusesBufferAcrossCounts(t *testing.T) {
+	sim := New(DefaultParams())
+	sim.Init(5, 800, 600)
+	buf := sim.EncodeBoidData(nil)
+
+	for _, count := range []int{5, 2, 0, 5} {
+		sim.Init(count, 800, 600)
+		next := sim.EncodeBoidData(buf)
+		if want := count * ValuesPerBoid * 8; len(next) != want {
+			t.Errorf("count %d: len = %d, want %d", count, len(next), want)
+		}
+		if cap(next) != cap(buf) {
+			t.Errorf("count %d: buffer was reallocated (cap %d -> %d)", count, cap(buf), cap(next))
+		}
+		buf = next
+	}
+
+	sim.Init(6, 800, 600)
+	if got := len(decodeBoidData(t, sim.EncodeBoidData(buf))); got != 6*ValuesPerBoid {
+		t.Errorf("after growing: %d values, want %d", got, 6*ValuesPerBoid)
 	}
 }
 
