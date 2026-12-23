@@ -15,6 +15,7 @@ declare global {
     initializeSimulation: (count: number, width: number, height: number) => void
     updateSimulation: () => void
     setMousePosition: (x: number, y: number) => void
+    clearMousePosition: () => void
     getBoidCount: () => number
     getAllBoidData: () => Float64Array
     updateSeparationParams: (radius: number, strength: number) => void
@@ -28,6 +29,7 @@ type WasmExports = {
   initializeSimulation: (count: number, width: number, height: number) => void
   updateSimulation: () => void
   setMousePosition: (x: number, y: number) => void
+  clearMousePosition: () => void
   getBoidCount: () => number
   getAllBoidData: () => Float64Array
   updateSeparationParams: (radius: number, strength: number) => void
@@ -40,6 +42,7 @@ const WASM_EXPORT_KEYS: (keyof WasmExports)[] = [
   "initializeSimulation",
   "updateSimulation",
   "setMousePosition",
+  "clearMousePosition",
   "getBoidCount",
   "getAllBoidData",
   "updateSeparationParams",
@@ -102,6 +105,7 @@ export function useBoidWasm() {
           initializeSimulation: window.initializeSimulation,
           updateSimulation: window.updateSimulation,
           setMousePosition: window.setMousePosition,
+          clearMousePosition: window.clearMousePosition,
           getBoidCount: window.getBoidCount,
           getAllBoidData: window.getAllBoidData,
           updateSeparationParams: window.updateSeparationParams,
@@ -166,6 +170,12 @@ export function useBoidWasm() {
     },
     [wasmModule]
   )
+
+  const clearMousePosition = useCallback(() => {
+    if (wasmModule) {
+      wasmModule.clearMousePosition()
+    }
+  }, [wasmModule])
 
   const getBoids = useCallback((): Boid[] => {
     if (!wasmModule) return []
@@ -234,6 +244,7 @@ export function useBoidWasm() {
     initializeSimulation,
     updateSimulation,
     setMousePosition,
+    clearMousePosition,
     getBoids,
     updateSeparationParams,
     updateAlignmentParams,

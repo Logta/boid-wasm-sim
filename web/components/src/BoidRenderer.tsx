@@ -10,9 +10,17 @@ type BoidRendererProps = {
   boids: Boid[]
   fps: number
   onMouseMove: (x: number, y: number) => void
+  onMouseLeave: () => void
 }
 
-export function BoidRenderer({ width, height, boids, fps, onMouseMove }: BoidRendererProps) {
+export function BoidRenderer({
+  width,
+  height,
+  boids,
+  fps,
+  onMouseMove,
+  onMouseLeave,
+}: BoidRendererProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const backgroundCanvasRef = useRef<HTMLCanvasElement>(null)
   const gradientRef = useRef<CanvasGradient | null>(null)
@@ -134,11 +142,12 @@ export function BoidRenderer({ width, height, boids, fps, onMouseMove }: BoidRen
           width={width}
           height={height}
           onMouseMove={handleMouseMove}
+          onMouseLeave={onMouseLeave}
           className="cursor-crosshair"
         />
 
-        {/* 情報表示オーバーレイ */}
-        <div className="absolute top-4 left-4 flex flex-col gap-2">
+        {/* 情報表示オーバーレイ（重なった部分でもキャンバスがカーソルを受け取れるようにする） */}
+        <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-2">
           <Badge variant="secondary" className="shadow-lg">
             <Activity className="h-3 w-3 mr-1" />
             FPS: {fps}
@@ -150,10 +159,10 @@ export function BoidRenderer({ width, height, boids, fps, onMouseMove }: BoidRen
         </div>
 
         {/* マウス操作のヒント */}
-        <div className="absolute bottom-4 right-4">
+        <div className="pointer-events-none absolute bottom-4 right-4">
           <Badge variant="outline" className="shadow-lg bg-background/80 backdrop-blur-sm text-xs">
             <MousePointer className="h-3 w-3 mr-1" />
-            マウスでボイドを誘導
+            ボイドはカーソルを避けます
           </Badge>
         </div>
       </Card>

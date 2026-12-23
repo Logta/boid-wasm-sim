@@ -35,6 +35,7 @@ JavaScript側から利用可能な関数：
 - `initializeSimulation(count, width, height)` - シミュレーション初期化
 - `updateSimulation()` - 1フレーム更新
 - `setMousePosition(x, y)` - マウス位置設定
+- `clearMousePosition()` - マウス位置の解除（カーソルがキャンバスの外に出たとき）
 
 ### データ取得
 - `getBoidCount()` - ボイド数取得

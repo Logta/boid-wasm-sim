@@ -175,3 +175,52 @@ func TestGetNeighbors_NonFiniteRadiusReturnsNothing(t *testing.T) {
 		}
 	}
 }
+
+// グリッドは [0, width] x [0, height] を覆う。端を越えたboidは WrapAround で
+// 反対側の端ちょうどに置かれるため、幅や高さがセルサイズで割り切れる場合も
+// 端の座標を最後のセルに含める。
+func TestInsert_FarEdgeIsFoundByNeighborSearch(t *testing.T) {
+	grids := []struct {
+		name          string
+		width, height float64
+	}{
+		{"高さだけ割り切れる", 800.0, 600.0},
+		{"幅だけ割り切れる", 600.0, 800.0},
+		{"両方割り切れる", 750.0, 600.0},
+	}
+
+	for _, g := range grids {
+		edges := []struct {
+			name      string
+			pos, near vector.Vector2
+		}{
+			{"下端", vector.Vector2{X: 100, Y: g.height}, vector.Vector2{X: 100, Y: g.height - 5}},
+			{"右端", vector.Vector2{X: g.width, Y: 100}, vector.Vector2{X: g.width - 5, Y: 100}},
+			{"右下の角", vector.Vector2{X: g.width, Y: g.height}, vector.Vector2{X: g.width - 5, Y: g.height - 5}},
+		}
+		for _, e := range edges {
+			t.Run(g.name+"/"+e.name, func(t *testing.T) {
+				grid := New(g.width, g.height, 75.0)
+				grid.Insert(0, e.pos)
+
+				if near := grid.GetNeighbors(e.near, 10.0); !containsInt(near, 0) {
+					t.Errorf("boid at %v should be found from %v, got %v", e.pos, e.near, near)
+				}
+				// 端にいるboid自身から探しても、同じセルとして扱われる
+				if own := grid.GetNeighbors(e.pos, 0.0); !containsInt(own, 0) {
+					t.Errorf("boid at %v should be found from its own position, got %v", e.pos, own)
+				}
+			})
+		}
+	}
+}
+
+func TestInsert_BeyondFarEdgeIsIgnored(t *testing.T) {
+	grid := New(750.0, 600.0, 75.0)
+	grid.Insert(0, vector.Vector2{X: 100, Y: 600.1})
+	grid.Insert(1, vector.Vector2{X: 750.1, Y: 100})
+
+	if near := grid.GetNeighbors(vector.Vector2{X: 400, Y: 300}, 1000.0); len(near) != 0 {
+		t.Errorf("boids beyond the far edge should be ignored, got %v", near)
+	}
+}

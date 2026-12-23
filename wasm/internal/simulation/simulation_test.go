@@ -592,3 +592,25 @@ func TestUpdateParams_AcceptZero(t *testing.T) {
 		t.Errorf("params after zeros = %+v, want all zero", sim.params)
 	}
 }
+
+// カーソルがキャンバスの外に出たら、最後の位置を避け続けない。
+func TestClearMousePosition_StopsAvoidance(t *testing.T) {
+	sim := New(DefaultParams())
+	b := boid.New(100, 100)
+	sim.SetMousePosition(110, 100)
+	if f := sim.avoidMouse(&b); f == (vector.Vector2{}) {
+		t.Fatal("precondition: boid should avoid a nearby mouse")
+	}
+
+	sim.ClearMousePosition()
+
+	if f := sim.avoidMouse(&b); f != (vector.Vector2{}) {
+		t.Errorf("mouse avoidance after ClearMousePosition = %v, want zero", f)
+	}
+
+	// 戻ってきたら、また避ける
+	sim.SetMousePosition(110, 100)
+	if f := sim.avoidMouse(&b); f == (vector.Vector2{}) {
+		t.Error("boid should avoid the mouse again after it returns")
+	}
+}

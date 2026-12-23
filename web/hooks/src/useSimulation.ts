@@ -21,6 +21,7 @@ export function useSimulation() {
     initializeSimulation,
     updateSimulation,
     setMousePosition: setWasmMousePosition,
+    clearMousePosition,
     getBoids,
     updateSeparationParams,
     updateAlignmentParams,
@@ -196,6 +197,7 @@ export function useSimulation() {
     reset,
     setBoidCount: changeBoidCount,
     setMousePosition,
+    clearMousePosition,
     updateParameter,
   }
 }

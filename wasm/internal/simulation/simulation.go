@@ -44,8 +44,8 @@ func DefaultParams() Params {
 	}
 }
 
-// noMousePosition is used while no cursor position has been reported yet,
-// placed far enough away that avoidMouse never triggers for it.
+// noMousePosition is used while there is no cursor over the canvas (none
+// reported yet, or it has left), placed far enough away that avoidMouse never triggers for it.
 var noMousePosition = vector.Vector2{X: -1000.0, Y: -1000.0}
 
 // interactionCellSize is the spatial grid's cell size. It only needs to be
@@ -149,6 +149,12 @@ func (s *Simulation) SetMousePosition(x, y float64) {
 		return
 	}
 	s.mousePos = vector.Vector2{X: x, Y: y}
+}
+
+// ClearMousePosition tells the simulation the cursor is gone, so boids stop
+// steering away from its last position.
+func (s *Simulation) ClearMousePosition() {
+	s.mousePos = noMousePosition
 }
 
 // BoidCount returns the number of boids currently simulated.

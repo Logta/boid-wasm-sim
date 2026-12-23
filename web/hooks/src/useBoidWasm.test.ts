@@ -16,6 +16,7 @@ function mockWasmExports() {
     initializeSimulation: vi.fn(),
     updateSimulation: vi.fn(),
     setMousePosition: vi.fn(),
+    clearMousePosition: vi.fn(),
     getBoidCount: vi.fn(() => 2),
     // 1匹につき x, y, vx, vy の順
     getAllBoidData: vi.fn(() => Float64Array.of(10, 20, 1, 2, 30, 40, -1, -2)),
@@ -246,6 +247,7 @@ test("全てのラッパーがロード後のGo関数へ引数をそのまま渡
   act(() => {
     result.current.updateSimulation()
     result.current.setMousePosition(12, 34)
+    result.current.clearMousePosition()
     result.current.updateAlignmentParams(50, 1.2)
     result.current.updateCohesionParams(60, 0.8)
     result.current.updateMouseAvoidanceDistance(120)
@@ -253,6 +255,7 @@ test("全てのラッパーがロード後のGo関数へ引数をそのまま渡
 
   expect(exports.updateSimulation).toHaveBeenCalledTimes(1)
   expect(exports.setMousePosition).toHaveBeenCalledWith(12, 34)
+  expect(exports.clearMousePosition).toHaveBeenCalledTimes(1)
   expect(exports.updateAlignmentParams).toHaveBeenCalledWith(50, 1.2)
   expect(exports.updateCohesionParams).toHaveBeenCalledWith(60, 0.8)
   expect(exports.updateMouseAvoidanceDistance).toHaveBeenCalledWith(120)
@@ -274,6 +277,7 @@ test("ロード完了前はラッパーを呼んでも何もせず、getBoidsは
     result.current.initializeSimulation(10, 100, 100)
     result.current.updateSimulation()
     result.current.setMousePosition(1, 2)
+    result.current.clearMousePosition()
     result.current.updateSeparationParams(1, 1)
     result.current.updateAlignmentParams(1, 1)
     result.current.updateCohesionParams(1, 1)

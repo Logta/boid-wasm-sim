@@ -63,6 +63,11 @@ func setMousePosition(this js.Value, args []js.Value) interface{} {
 	return nil
 }
 
+func clearMousePosition(this js.Value, args []js.Value) interface{} {
+	sim.ClearMousePosition()
+	return nil
+}
+
 func getBoidCount(this js.Value, args []js.Value) interface{} {
 	return sim.BoidCount()
 }
@@ -128,6 +133,7 @@ func main() {
 	js.Global().Set("initializeSimulation", js.FuncOf(initializeSimulation))
 	js.Global().Set("updateSimulation", js.FuncOf(updateSimulation))
 	js.Global().Set("setMousePosition", js.FuncOf(setMousePosition))
+	js.Global().Set("clearMousePosition", js.FuncOf(clearMousePosition))
 	js.Global().Set("getBoidCount", js.FuncOf(getBoidCount))
 	js.Global().Set("updateSeparationParams", js.FuncOf(updateSeparationParams))
 	js.Global().Set("updateAlignmentParams", js.FuncOf(updateAlignmentParams))
