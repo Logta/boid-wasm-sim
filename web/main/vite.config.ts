@@ -20,7 +20,7 @@ export default defineConfig({
           copyFileSync(wasmSrc, join(publicDir, "boid.wasm"))
           console.log("✓ Copied WASM file to public/")
         } else {
-          console.warn("⚠ WASM file not found. Run 'pnpm wasm:build' first.")
+          console.warn("⚠ WASM file not found. Run 'mise run build-wasm' first.")
         }
 
         // wasm_exec.jsをコピー
