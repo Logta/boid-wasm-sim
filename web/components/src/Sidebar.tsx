@@ -110,7 +110,7 @@ export function Sidebar({
             <Zap className="h-5 w-5 text-yellow-500" />
             シミュレーション制御
           </h3>
-          <div className="flex gap-3 whitespace-nowrap">
+          <div className="grid grid-cols-2 gap-2 whitespace-nowrap">
             <Button
               onClick={onPlayPause}
               variant="solid"
