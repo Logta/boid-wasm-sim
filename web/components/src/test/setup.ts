@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom"
 
-// jsdomはResizeObserverを実装していないが、Radix UI(Slider/Select等)は
+// jsdomはResizeObserverを実装していないが、Radix UI(Select等)は
 // サイズ計測のために内部で利用しているため、テスト用の最小スタブを用意する。
 function ResizeObserverStub() {
   return {

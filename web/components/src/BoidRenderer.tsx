@@ -1,8 +1,8 @@
 import type { Boid } from "@boid-wasm-sim/hooks"
+import { Badge } from "@logta/lzt/react/badge"
+import { Card } from "@logta/lzt/react/card"
 import { Activity, MousePointer, Users } from "lucide-react"
 import { useCallback, useEffect, useRef } from "react"
-import { Badge } from "./ui/badge"
-import { Card } from "./ui/card"
 
 type BoidRendererProps = {
   width: number
@@ -127,7 +127,7 @@ export function BoidRenderer({
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center relative bg-muted/20">
-      <Card className="relative overflow-hidden">
+      <Card padding="none">
         <canvas
           ref={backgroundCanvasRef}
           width={width}
@@ -148,20 +148,20 @@ export function BoidRenderer({
 
         {/* 情報表示オーバーレイ（重なった部分でもキャンバスがカーソルを受け取れるようにする） */}
         <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-2">
-          <Badge variant="secondary" className="shadow-lg">
-            <Activity className="h-3 w-3 mr-1" />
+          <Badge>
+            <Activity slot="prefix" />
             FPS: {fps}
           </Badge>
-          <Badge variant="outline" className="shadow-lg bg-background/80 backdrop-blur-sm">
-            <Users className="h-3 w-3 mr-1" />
+          <Badge>
+            <Users slot="prefix" />
             ボイド: {boids.length}匹
           </Badge>
         </div>
 
         {/* マウス操作のヒント */}
         <div className="pointer-events-none absolute bottom-4 right-4">
-          <Badge variant="outline" className="shadow-lg bg-background/80 backdrop-blur-sm text-xs">
-            <MousePointer className="h-3 w-3 mr-1" />
+          <Badge>
+            <MousePointer slot="prefix" />
             ボイドはカーソルを避けます
           </Badge>
         </div>
