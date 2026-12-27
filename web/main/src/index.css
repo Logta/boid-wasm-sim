@@ -58,6 +58,20 @@
   }
 }
 
+/* lztの部品の色を、アプリの色に合わせる */
+:root {
+  --lzt-color-bg: hsl(var(--background));
+  --lzt-color-surface: hsl(var(--card));
+  --lzt-color-surface-strong: hsl(var(--secondary));
+  --lzt-color-fg: hsl(var(--foreground));
+  --lzt-color-fg-muted: hsl(var(--muted-foreground));
+  --lzt-color-border: hsl(var(--border));
+  --lzt-color-border-strong: hsl(var(--input));
+  --lzt-color-accent: hsl(var(--primary));
+  --lzt-color-on-accent: hsl(var(--primary-foreground));
+  --lzt-color-focus: hsl(var(--ring));
+}
+
 @layer base {
   * {
     @apply border-border;

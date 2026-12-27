@@ -1,4 +1,7 @@
 import type { SimulationParameters } from "@boid-wasm-sim/hooks"
+import { Button } from "@logta/lzt/react/button"
+import { Card } from "@logta/lzt/react/card"
+import { Slider } from "@logta/lzt/react/slider"
 import {
   ArrowUpDown,
   Divide,
@@ -11,12 +14,10 @@ import {
   Users,
   Zap,
 } from "lucide-react"
-import { Button } from "./ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card"
+import type { CSSProperties } from "react"
 import { Label } from "./ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select"
 import { Separator } from "./ui/separator"
-import { Slider } from "./ui/slider"
 
 type SidebarProps = {
   boidCount: number
@@ -35,7 +36,7 @@ type ParameterSliderProps = {
   max: number
   step: number
   onChange: (value: number) => void
-  color?: string
+  labelColor: string
 }
 
 function ParameterSlider({
@@ -45,23 +46,18 @@ function ParameterSlider({
   max,
   step,
   onChange,
-  color = "text-foreground",
+  labelColor,
 }: ParameterSliderProps) {
   return (
-    <div className="space-y-3">
-      <div className="flex justify-between items-center">
-        <Label className={color}>{label}</Label>
-        <span className="text-sm font-mono bg-muted px-2 py-1 rounded">{value}</span>
-      </div>
-      <Slider
-        value={[value]}
-        onValueChange={(values) => onChange(values[0])}
-        min={min}
-        max={max}
-        step={step}
-        className="w-full"
-      />
-    </div>
+    <Slider
+      label={label}
+      value={value}
+      min={min}
+      max={max}
+      step={step}
+      onInput={(event) => onChange(Number(event.currentTarget.value))}
+      style={{ "--lzt-color-fg": labelColor } as CSSProperties}
+    />
   )
 }
 
@@ -85,81 +81,59 @@ export function Sidebar({
         </div>
 
         {/* ボイド数設定 */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Users className="h-5 w-5 text-blue-500" />
-              ボイド数
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <Label>個体数</Label>
-              <Select
-                value={boidCount.toString()}
-                onValueChange={(value) => onBoidCountChange(Number(value))}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="100">100匹</SelectItem>
-                  <SelectItem value="500">500匹</SelectItem>
-                  <SelectItem value="1000">1000匹</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </CardContent>
+        <Card padding="lg">
+          <h3 slot="header" className="flex items-center gap-2">
+            <Users className="h-5 w-5 text-blue-500" />
+            ボイド数
+          </h3>
+          <div className="space-y-3">
+            <Label>個体数</Label>
+            <Select
+              value={boidCount.toString()}
+              onValueChange={(value) => onBoidCountChange(Number(value))}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="100">100匹</SelectItem>
+                <SelectItem value="500">500匹</SelectItem>
+                <SelectItem value="1000">1000匹</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </Card>
 
         {/* シミュレーション制御 */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Zap className="h-5 w-5 text-yellow-500" />
-              シミュレーション制御
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                onClick={onPlayPause}
-                variant={isPlaying ? "secondary" : "default"}
-                className="flex items-center justify-center whitespace-nowrap"
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause className="h-4 w-4 mr-1" />
-                    停止
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-4 w-4 mr-1" />
-                    再生
-                  </>
-                )}
-              </Button>
-              <Button
-                onClick={onReset}
-                variant="outline"
-                className="flex items-center justify-center whitespace-nowrap"
-              >
-                <RotateCcw className="h-4 w-4 mr-1" />
-                リセット
-              </Button>
-            </div>
-          </CardContent>
+        <Card padding="lg">
+          <h3 slot="header" className="flex items-center gap-2">
+            <Zap className="h-5 w-5 text-yellow-500" />
+            シミュレーション制御
+          </h3>
+          <div className="flex gap-3 whitespace-nowrap">
+            <Button
+              onClick={onPlayPause}
+              variant="solid"
+              tone={isPlaying ? "neutral" : "accent"}
+              size="sm"
+            >
+              {isPlaying ? <Pause slot="prefix" /> : <Play slot="prefix" />}
+              {isPlaying ? "停止" : "再生"}
+            </Button>
+            <Button onClick={onReset} size="sm">
+              <RotateCcw slot="prefix" />
+              リセット
+            </Button>
+          </div>
         </Card>
 
         {/* パラメータ設定 */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Settings className="h-5 w-5 text-gray-500" />
-              パラメータ
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
+        <Card padding="lg">
+          <h3 slot="header" className="flex items-center gap-2">
+            <Settings className="h-5 w-5 text-gray-500" />
+            パラメータ
+          </h3>
+          <div className="space-y-6">
             {/* 分離行動 */}
             <div className="space-y-4">
               <h4 className="text-sm font-semibold flex items-center gap-2 text-red-500">
@@ -173,7 +147,7 @@ export function Sidebar({
                 max={100}
                 step={5}
                 onChange={(value) => onParameterChange("separationRadius", value)}
-                color="text-red-400"
+                labelColor="var(--color-red-400)"
               />
               <ParameterSlider
                 label="強度"
@@ -182,7 +156,7 @@ export function Sidebar({
                 max={3}
                 step={0.1}
                 onChange={(value) => onParameterChange("separationStrength", value)}
-                color="text-red-400"
+                labelColor="var(--color-red-400)"
               />
             </div>
 
@@ -201,7 +175,7 @@ export function Sidebar({
                 max={150}
                 step={10}
                 onChange={(value) => onParameterChange("alignmentRadius", value)}
-                color="text-yellow-400"
+                labelColor="var(--color-yellow-400)"
               />
               <ParameterSlider
                 label="強度"
@@ -210,7 +184,7 @@ export function Sidebar({
                 max={3}
                 step={0.1}
                 onChange={(value) => onParameterChange("alignmentStrength", value)}
-                color="text-yellow-400"
+                labelColor="var(--color-yellow-400)"
               />
             </div>
 
@@ -229,7 +203,7 @@ export function Sidebar({
                 max={150}
                 step={10}
                 onChange={(value) => onParameterChange("cohesionRadius", value)}
-                color="text-green-400"
+                labelColor="var(--color-green-400)"
               />
               <ParameterSlider
                 label="強度"
@@ -238,7 +212,7 @@ export function Sidebar({
                 max={3}
                 step={0.1}
                 onChange={(value) => onParameterChange("cohesionStrength", value)}
-                color="text-green-400"
+                labelColor="var(--color-green-400)"
               />
             </div>
 
@@ -257,10 +231,10 @@ export function Sidebar({
                 max={200}
                 step={10}
                 onChange={(value) => onParameterChange("mouseAvoidanceDistance", value)}
-                color="text-blue-400"
+                labelColor="var(--color-blue-400)"
               />
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
     </aside>

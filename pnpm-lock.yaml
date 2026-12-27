@@ -43,6 +43,9 @@ importers:
       '@boid-wasm-sim/hooks':
         specifier: workspace:*
         version: link:../hooks
+      '@logta/lzt':
+        specifier: https://github.com/Logta/lzt/releases/download/v0.1.0-beta.1/logta-lzt-0.1.0-beta.1.tgz
+        version: https://github.com/Logta/lzt/releases/download/v0.1.0-beta.1/logta-lzt-0.1.0-beta.1.tgz(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-accordion':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -55,9 +58,6 @@ importers:
       '@radix-ui/react-separator':
         specifier: ^1.2.0
         version: 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slider':
-        specifier: ^1.6.1
-        version: 1.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -667,6 +667,32 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@lit-labs/ssr-dom-shim@1.6.0':
+    resolution: {integrity: sha512-VHb0ALPMTlgKjM6yIxxoQNnpKyUKLD04VzeQdsiXkMqkvYlAHxq9glGLmgbb889/1GsohSOAjvQYoiBppXFqrQ==}
+
+  '@lit/react@1.0.8':
+    resolution: {integrity: sha512-p2+YcF+JE67SRX3mMlJ1TKCSTsgyOVdAwd/nxp3NuV1+Cb6MWALbN6nT7Ld4tpmYofcE5kcaSY1YBB9erY+6fw==}
+    peerDependencies:
+      '@types/react': 17 || 18 || 19
+
+  '@lit/reactive-element@2.1.2':
+    resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
+
+  '@logta/lzt@https://github.com/Logta/lzt/releases/download/v0.1.0-beta.1/logta-lzt-0.1.0-beta.1.tgz':
+    resolution: {integrity: sha512-T7x2dTd5ILPXGAAeC7zDJvt9XckLGuuvGCMqG4dhELyDXujxUIxKkWTnjG2CNSnUY7VbfWBOmrSVwkIyqFFgOQ==, tarball: https://github.com/Logta/lzt/releases/download/v0.1.0-beta.1/logta-lzt-0.1.0-beta.1.tgz}
+    version: 0.1.0-beta.1
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      react: ^18.0.0 || ^19.0.0
+      solid-js: ^1.9.0 || ^2.0.0
+    peerDependenciesMeta:
+      '@solidjs/web':
+        optional: true
+      react:
+        optional: true
+      solid-js:
+        optional: true
+
   '@logta/vitest-coverage-c2mcc@0.1.3':
     resolution: {integrity: sha512-FcrV2qTCnO1AgO/GskWNtko+/6Ev7ENungHAWm32zZYDwb+hnV+cjIWfbhZAyZ3fiPfC5CBKtZEP9alJsmx54w==}
     engines: {node: '>=24'}
@@ -892,19 +918,6 @@ packages:
 
   '@radix-ui/react-separator@1.2.0':
     resolution: {integrity: sha512-1jUAap0wZEqVP05Ou7kJgRxe/W+Qftng+rUNWGa0qkKbv9r5pWTG3E7a3ELKo2eJoHKMECnzuYrZpSyO1YgcYQ==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-slider@1.6.1':
-    resolution: {integrity: sha512-IRNRR90moPqxfwCJ0XbMJIxo70W0/1ZExT/sNCxEHMaPx0SF9HoQrcPEC75+H28cFKa0b+KH63anfLYJmwKacw==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1278,6 +1291,9 @@ packages:
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
     engines: {node: '>=16.20.0'}
@@ -1438,6 +1454,48 @@ packages:
 
   '@vitest/utils@5.1.2':
     resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
+
+  '@zag-js/anatomy@1.49.5':
+    resolution: {integrity: sha512-Felga+VaSFbFgLaKNYB68p18ySAgjSW9EGD+r5EDWiUrmaEqnDsGKgG7Zsatg0y7l9p7RBO+wLl9NiE5J70pFA==}
+
+  '@zag-js/collection@1.49.5':
+    resolution: {integrity: sha512-+0t7OYpJASAG8M8E296KTvTvVdBXyYcq4CnbyZ8QlFnVmhE7BVKUnfe+eKBzcbrF5ab0wjEnlmooTN5uHHj4Jw==}
+
+  '@zag-js/combobox@1.49.5':
+    resolution: {integrity: sha512-AA0NzlmNykIH5jifs+XptWF+WKjKUmyvErCcdXkfxMpBNEYsbIdtuAvSukMSaZ1S4JX/Kyh6qW782aB3jHy4rg==}
+
+  '@zag-js/core@1.49.5':
+    resolution: {integrity: sha512-cv/NSytapwPB8Kw2fN4pBILXBjDUcQzHVIoiuvRYtaMqdYRWwLAjZssWCfFY94J1ZmvYy8ZdjyhJq5AmHGf66w==}
+
+  '@zag-js/dismissable@1.49.5':
+    resolution: {integrity: sha512-iSPLtqPGmuVCk7H9BIUJAFHpXbVHDnqm/tFYH7CNPFw9jbdGG9ce/qWhaNcTtZNQm1UrRpNUaPtvk/EfAkkL4w==}
+
+  '@zag-js/dom-query@1.49.5':
+    resolution: {integrity: sha512-DscAWZ+CIlvp5wLgqrmehe/dlmRU3rSlRuHyGRembGf4WeOAbJdp/IEwN8TPu6oXtRpOZ+EUdChaagl21xUzXw==}
+
+  '@zag-js/focus-visible@1.49.5':
+    resolution: {integrity: sha512-SU6EPxe89wX5G+lDXmSB+1jBQzHOKIl65NGGjenrcW0gPgGLM1MD5V3Q7OqwjwDNcb+uWxNDO8lF44xT2gqyyw==}
+
+  '@zag-js/interact-outside@1.49.5':
+    resolution: {integrity: sha512-Ri8Ikd0QTCvkXBGaVOg884kPuPpIh7QxH8jyRYJqYqy86aUC596g2xABV45g91g8oJTBLmDMIXKqxuKFBKA8vg==}
+
+  '@zag-js/live-region@1.49.5':
+    resolution: {integrity: sha512-F7GeTOKnpbXs4Y40hivIQl/tM3KVPDwBIX+LMBOrHOU7s3bTrtpaDzWdD4zcOkGnwAP7PxbsxentyjQxZPa3xg==}
+
+  '@zag-js/popper@1.49.5':
+    resolution: {integrity: sha512-VfNrg2S6O1QLcSAqJnXnVebbaXxPyJIO56avKVUUfEEtZKUcmF4poYHtdB655nvzEvR5wTMSLp/TIzITtEjj8A==}
+
+  '@zag-js/store@1.49.5':
+    resolution: {integrity: sha512-kI2smjlUfdjr5eUb/jyPpjcFhcAIHc3G3PcUdxUDWzY+mGConfgbNQRA0M6Cl5DVBQcXgz0j0GR8Le9PVtXAhw==}
+
+  '@zag-js/types@1.49.5':
+    resolution: {integrity: sha512-YpF340wQWJACPO+PoXLLW2QRIPf3jAakFsD+axz2kAeBUO5YdrTVozm0fZhXuqAXyJwpBqLeTktHR797UQhy5A==}
+
+  '@zag-js/utils@1.49.5':
+    resolution: {integrity: sha512-JVPSNByztIFeaJaXXMH/cZS9j8CCE1hURI/V1mcNXlCiA6U8i9AYOGa1Yhvr6nbICGFSpE8cV0AUgkKWHzeybA==}
+
+  '@zag-js/vanilla@1.49.5':
+    resolution: {integrity: sha512-tkYY0KzoQ98Y4feSpGaPU0kFsF8wXjosh4afRzNkxcsHKrfi8KwwWOfxtJdrk16jcYDtAq3gpi2HY9WsWCEJEA==}
 
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
@@ -1867,6 +1925,15 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
+  lit-element@4.2.2:
+    resolution: {integrity: sha512-aFKhNToWxoyhkNDmWZwEva2SlQia+jfG0fjIWV//YeTaWrVnOxD89dPKfigCUspXFmjzOEUQpOkejH5Ly6sG0w==}
+
+  lit-html@3.3.3:
+    resolution: {integrity: sha512-el8M6jK2o3RXBnrSHX3ZKrsN8zEV63pSExTO1wYJz7QndGYZ8353e2a5PPX+qHe2aGayfnchQmkAojaWAREOIA==}
+
+  lit@3.3.3:
+    resolution: {integrity: sha512-fycuvZg/hkpozL00lm1pEJH5nN/lr9ZXd6mJI2HSN4+Bzc+LDNdEApJ6HFbPkdFNHLvOplIIuJvxkS4XUxqirw==}
+
   lodash.groupby@4.6.0:
     resolution: {integrity: sha512-5dcWxm23+VAoz+awKmBaiBvzox8+RqMgFhi7UvX9DHZr2HdxHXM/Wrf8cfKpsW37RNrvtPn6hSwNqurSILbmJw==}
 
@@ -1996,6 +2063,9 @@ packages:
   progress@2.0.3:
     resolution: {integrity: sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==}
     engines: {node: '>=0.4.0'}
+
+  proxy-compare@3.0.1:
+    resolution: {integrity: sha512-V9plBAt3qjMlS1+nC8771KNf6oJ12gExvaxnNzN/9yVRLdTv/lc+oJlnSzrdYDAvBfTStPCoiaCOTmTs0adv7Q==}
 
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
@@ -2842,6 +2912,27 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@lit-labs/ssr-dom-shim@1.6.0': {}
+
+  '@lit/react@1.0.8(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
+
+  '@lit/reactive-element@2.1.2':
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.6.0
+
+  '@logta/lzt@https://github.com/Logta/lzt/releases/download/v0.1.0-beta.1/logta-lzt-0.1.0-beta.1.tgz(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@lit/react': 1.0.8(@types/react@19.3.3)
+      '@zag-js/combobox': 1.49.5
+      '@zag-js/vanilla': 1.49.5
+      lit: 3.3.3
+    optionalDependencies:
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+
   '@logta/vitest-coverage-c2mcc@0.1.3(vitest@5.1.2)':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -3054,24 +3145,6 @@ snapshots:
   '@radix-ui/react-separator@1.2.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-primitive': 2.2.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
-
-  '@radix-ui/react-slider@1.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@radix-ui/number': 1.1.3
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-collection': 1.2.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-context': 1.3.0(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-direction': 1.2.0(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.0(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-use-layout-effect': 1.1.4(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-use-size': 1.1.5(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
@@ -3390,6 +3463,8 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
+  '@types/trusted-types@2.0.7': {}
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
 
@@ -3485,6 +3560,74 @@ snapshots:
       '@vitest/pretty-format': 5.1.2
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
+
+  '@zag-js/anatomy@1.49.5': {}
+
+  '@zag-js/collection@1.49.5':
+    dependencies:
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/combobox@1.49.5':
+    dependencies:
+      '@zag-js/anatomy': 1.49.5
+      '@zag-js/collection': 1.49.5
+      '@zag-js/core': 1.49.5
+      '@zag-js/dismissable': 1.49.5
+      '@zag-js/dom-query': 1.49.5
+      '@zag-js/focus-visible': 1.49.5
+      '@zag-js/live-region': 1.49.5
+      '@zag-js/popper': 1.49.5
+      '@zag-js/types': 1.49.5
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/core@1.49.5':
+    dependencies:
+      '@zag-js/dom-query': 1.49.5
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/dismissable@1.49.5':
+    dependencies:
+      '@zag-js/dom-query': 1.49.5
+      '@zag-js/interact-outside': 1.49.5
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/dom-query@1.49.5':
+    dependencies:
+      '@zag-js/types': 1.49.5
+
+  '@zag-js/focus-visible@1.49.5':
+    dependencies:
+      '@zag-js/dom-query': 1.49.5
+
+  '@zag-js/interact-outside@1.49.5':
+    dependencies:
+      '@zag-js/dom-query': 1.49.5
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/live-region@1.49.5': {}
+
+  '@zag-js/popper@1.49.5':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@zag-js/dom-query': 1.49.5
+      '@zag-js/utils': 1.49.5
+
+  '@zag-js/store@1.49.5':
+    dependencies:
+      proxy-compare: 3.0.1
+
+  '@zag-js/types@1.49.5':
+    dependencies:
+      csstype: 3.2.4
+
+  '@zag-js/utils@1.49.5': {}
+
+  '@zag-js/vanilla@1.49.5':
+    dependencies:
+      '@zag-js/core': 1.49.5
+      '@zag-js/store': 1.49.5
+      '@zag-js/types': 1.49.5
+      '@zag-js/utils': 1.49.5
 
   ajv@8.20.0:
     dependencies:
@@ -3848,6 +3991,22 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
+  lit-element@4.2.2:
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.6.0
+      '@lit/reactive-element': 2.1.2
+      lit-html: 3.3.3
+
+  lit-html@3.3.3:
+    dependencies:
+      '@types/trusted-types': 2.0.7
+
+  lit@3.3.3:
+    dependencies:
+      '@lit/reactive-element': 2.1.2
+      lit-element: 4.2.2
+      lit-html: 3.3.3
+
   lodash.groupby@4.6.0: {}
 
   lru-cache@11.5.4: {}
@@ -3943,6 +4102,8 @@ snapshots:
       parse-ms: 4.0.0
 
   progress@2.0.3: {}
+
+  proxy-compare@3.0.1: {}
 
   punycode@2.3.1: {}
 

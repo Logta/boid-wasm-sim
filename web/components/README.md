@@ -14,11 +14,13 @@
 - `BoidRenderer` - Canvas描画エンジン
 
 ### 基本UIコンポーネント
-- `Button` - 汎用ボタン
-- `Slider` - パラメータスライダー
 - `Select` - セレクトボックス
-- `Badge` - 情報表示
-- `Card` - コンテナ
+- `Label` - 入力欄のラベル
+- `Separator` - 区切り線
+
+ボタン・スライダー・バッジ・カードは、[@logta/lzt](https://github.com/Logta/lzt) の試用版を使っています。色は `web/main/src/index.css` の `--lzt-color-*` でアプリに合わせています。
+
+lzt は Web Components なので、中のボタンや入力欄は Testing Library の `getByRole` では見つかりません。テストでは `lzt-button` などの要素を探して操作します（`Sidebar.test.tsx` を参照）。
 
 ## 使用例
 
@@ -68,4 +70,5 @@ pnpm dev
 
 - React 19 + TypeScript
 - Tailwind CSS（スタイリング）
+- Radix UI / @logta/lzt（部品）
 - Vite（ビルドツール）
