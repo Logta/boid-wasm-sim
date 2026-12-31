@@ -42,7 +42,7 @@
   ],
   "dependencies": {
     "@boid-wasm-sim/hooks": "workspace:*",
-    "@logta/lzt": "https://github.com/Logta/lzt/releases/download/v0.1.0-beta.2/logta-lzt-0.1.0-beta.2.tgz",
+    "@logta/lzt": "https://github.com/Logta/lzt/releases/download/v0.1.0-beta.4/logta-lzt-0.1.0-beta.4.tgz",
     "@radix-ui/react-accordion": "^1.3.1",
     "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-select": "^2.4.1",
