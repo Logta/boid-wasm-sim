@@ -1,22 +1,11 @@
 import type { SimulationParameters } from "@boid-wasm-sim/hooks"
 import { Button } from "@logta/lzt/react/button"
 import { Card } from "@logta/lzt/react/card"
+import { Icon } from "@logta/lzt/react/icon"
+import { Option } from "@logta/lzt/react/option"
+import { Select } from "@logta/lzt/react/select"
 import { Slider } from "@logta/lzt/react/slider"
-import {
-  ArrowUpDown,
-  Divide,
-  Magnet,
-  MousePointer,
-  Pause,
-  Play,
-  RotateCcw,
-  Settings,
-  Users,
-  Zap,
-} from "lucide-react"
 import type { CSSProperties } from "react"
-import { Label } from "./ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select"
 import { Separator } from "./ui/separator"
 
 type SidebarProps = {
@@ -83,31 +72,24 @@ export function Sidebar({
         {/* ボイド数設定 */}
         <Card padding="lg">
           <h3 slot="header" className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-blue-500" />
+            <Icon name="users" className="text-blue-500" />
             ボイド数
           </h3>
-          <div className="space-y-3">
-            <Label>個体数</Label>
-            <Select
-              value={boidCount.toString()}
-              onValueChange={(value) => onBoidCountChange(Number(value))}
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="100">100匹</SelectItem>
-                <SelectItem value="500">500匹</SelectItem>
-                <SelectItem value="1000">1000匹</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <Select
+            label="個体数"
+            value={boidCount.toString()}
+            onChange={(event) => onBoidCountChange(Number(event.currentTarget.value))}
+          >
+            <Option value="100">100匹</Option>
+            <Option value="500">500匹</Option>
+            <Option value="1000">1000匹</Option>
+          </Select>
         </Card>
 
         {/* シミュレーション制御 */}
         <Card padding="lg">
           <h3 slot="header" className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-yellow-500" />
+            <Icon name="zap" className="text-yellow-500" />
             シミュレーション制御
           </h3>
           <div className="grid grid-cols-2 gap-2 whitespace-nowrap">
@@ -117,11 +99,11 @@ export function Sidebar({
               tone={isPlaying ? "neutral" : "accent"}
               size="sm"
             >
-              {isPlaying ? <Pause slot="prefix" /> : <Play slot="prefix" />}
+              <Icon slot="prefix" name={isPlaying ? "pause" : "play"} />
               {isPlaying ? "停止" : "再生"}
             </Button>
             <Button onClick={onReset} size="sm">
-              <RotateCcw slot="prefix" />
+              <Icon slot="prefix" name="rotate-ccw" />
               リセット
             </Button>
           </div>
@@ -130,14 +112,14 @@ export function Sidebar({
         {/* パラメータ設定 */}
         <Card padding="lg">
           <h3 slot="header" className="flex items-center gap-2">
-            <Settings className="h-5 w-5 text-gray-500" />
+            <Icon name="settings" className="text-gray-500" />
             パラメータ
           </h3>
           <div className="space-y-6">
             {/* 分離行動 */}
             <div className="space-y-4">
               <h4 className="text-sm font-semibold flex items-center gap-2 text-red-500">
-                <Divide className="h-4 w-4" />
+                <Icon name="divide" />
                 分離行動
               </h4>
               <ParameterSlider
@@ -165,7 +147,7 @@ export function Sidebar({
             {/* 整列行動 */}
             <div className="space-y-4">
               <h4 className="text-sm font-semibold flex items-center gap-2 text-yellow-500">
-                <ArrowUpDown className="h-4 w-4" />
+                <Icon name="arrow-up-down" />
                 整列行動
               </h4>
               <ParameterSlider
@@ -193,7 +175,7 @@ export function Sidebar({
             {/* 結合行動 */}
             <div className="space-y-4">
               <h4 className="text-sm font-semibold flex items-center gap-2 text-green-500">
-                <Magnet className="h-4 w-4" />
+                <Icon name="magnet" />
                 結合行動
               </h4>
               <ParameterSlider
@@ -221,7 +203,7 @@ export function Sidebar({
             {/* マウス回避 */}
             <div className="space-y-4">
               <h4 className="text-sm font-semibold flex items-center gap-2 text-blue-500">
-                <MousePointer className="h-4 w-4" />
+                <Icon name="mouse-pointer" />
                 マウス回避
               </h4>
               <ParameterSlider

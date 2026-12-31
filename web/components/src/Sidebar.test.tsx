@@ -52,7 +52,10 @@ async function renderSidebar(overrides: Partial<React.ComponentProps<typeof Side
 
   // Litの部品は描画が非同期なので、中身ができるまで待つ
   await act(async () => {
-    await Promise.all(getSliders().map((slider) => slider.updateComplete))
+    await Promise.all([
+      ...getSliders().map((slider) => slider.updateComplete),
+      ...Array.from(document.querySelectorAll("lzt-select"), (select) => select.updateComplete),
+    ])
   })
 
   return { onBoidCountChange, onPlayPause, onReset, onParameterChange }
@@ -139,15 +142,15 @@ test.each([
 )
 
 test("ボイド数を選択するとonBoidCountChangeに数値で通知される", async () => {
-  // Radix Selectがjsdomで未実装のAPIを使うため最小限のスタブを用意する
-  Element.prototype.hasPointerCapture ??= () => false
-  Element.prototype.releasePointerCapture ??= () => undefined
-  Element.prototype.scrollIntoView ??= () => undefined
-
   const { onBoidCountChange } = await renderSidebar()
 
-  fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" })
-  fireEvent.click(screen.getByRole("option", { name: "500匹" }))
+  const select = document.querySelector("lzt-select")
+  if (!select) throw new Error("ボイド数のセレクトが無い")
+  const options = [...(select.shadowRoot?.querySelectorAll<HTMLElement>("[role=option]") ?? [])]
+  const option500 = options.find((option) => option.textContent?.trim() === "500匹")
+  if (!option500) throw new Error("500匹の選択肢が無い")
+
+  fireEvent.click(option500)
 
   expect(onBoidCountChange).toHaveBeenCalledWith(500)
 })

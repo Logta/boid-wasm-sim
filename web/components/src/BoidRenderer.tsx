@@ -1,7 +1,7 @@
 import type { Boid } from "@boid-wasm-sim/hooks"
 import { Badge } from "@logta/lzt/react/badge"
 import { Card } from "@logta/lzt/react/card"
-import { Activity, MousePointer, Users } from "lucide-react"
+import { Icon } from "@logta/lzt/react/icon"
 import { useCallback, useEffect, useRef } from "react"
 
 type BoidRendererProps = {
@@ -149,11 +149,11 @@ export function BoidRenderer({
         {/* 情報表示オーバーレイ（重なった部分でもキャンバスがカーソルを受け取れるようにする） */}
         <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-2">
           <Badge>
-            <Activity slot="prefix" />
+            <Icon slot="prefix" name="activity" />
             FPS: {fps}
           </Badge>
           <Badge>
-            <Users slot="prefix" />
+            <Icon slot="prefix" name="users" />
             ボイド: {boids.length}匹
           </Badge>
         </div>
@@ -161,7 +161,7 @@ export function BoidRenderer({
         {/* マウス操作のヒント */}
         <div className="pointer-events-none absolute bottom-4 right-4">
           <Badge>
-            <MousePointer slot="prefix" />
+            <Icon slot="prefix" name="mouse-pointer" />
             ボイドはカーソルを避けます
           </Badge>
         </div>
