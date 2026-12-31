@@ -1,4 +1,4 @@
-import { BoidRenderer, Header, Sidebar } from "@boid-wasm-sim/components"
+import { BoidRenderer, Button, Header, Sidebar } from "@boid-wasm-sim/components"
 import { useSimulation } from "@boid-wasm-sim/hooks"
 
 export function App() {
@@ -39,13 +39,9 @@ export function App() {
           </div>
           <div className="text-xl font-semibold text-destructive">シミュレーションエラー</div>
           <div className="text-muted-foreground">{error.message}</div>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
-          >
+          <Button variant="solid" tone="accent" onClick={() => window.location.reload()}>
             再試行
-          </button>
+          </Button>
         </div>
       </div>
     )

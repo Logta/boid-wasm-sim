@@ -20,7 +20,7 @@ Go WebAssembly + React によるBoid群れシミュレーション。pnpm worksp
 
 - Go（WASMコア） / Node.js / pnpm（いずれも mise 管理、正確なバージョンは `.mise.toml` を参照）
 - React 19 / TypeScript 7 / Vite 8
-- Tailwind CSS v4 / Radix UI / @logta/lzt（Web Components。Button・Badge・Card・Slider）
+- Tailwind CSS v4 / Radix UI / @logta/lzt（Web Components。Button・Badge・Card・Slider・Select・Icon）
 - テスト: Go標準testing、Vitest + Testing Library + jsdom
 - Lint/Format: Biome
 
