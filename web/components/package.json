@@ -24,15 +24,15 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@vitest/ui": "^5.1.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
@@ -43,7 +43,7 @@
   "dependencies": {
     "@boid-wasm-sim/hooks": "workspace:*",
     "@logta/lzt": "https://github.com/Logta/lzt/releases/download/v0.1.0-beta.4/logta-lzt-0.1.0-beta.4.tgz",
-    "@radix-ui/react-separator": "^1.2.0",
+    "@radix-ui/react-separator": "^1.2.4",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.3"
   }
